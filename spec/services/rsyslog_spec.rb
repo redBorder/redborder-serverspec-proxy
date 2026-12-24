@@ -47,8 +47,8 @@ if service_status == 'enabled'
       end
     end
 
-    describe port(port) do
-      it { should be_listening }
+    describe command("ss -H -lnup 'sport = :#{port}'") do
+      its(:stdout) { should match(/rsyslogd/) }
     end
   end
 end
